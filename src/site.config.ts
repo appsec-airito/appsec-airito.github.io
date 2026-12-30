@@ -1,21 +1,32 @@
-// Central place for site-wide identity. Edit these as Paul's details firm up.
 export const SITE = {
-  name: 'Paul Antony',
-  role: 'Security Engineering Leader',
-  // One-line positioning statement shown in the hero.
-  tagline: 'I help enterprises move fast without breaking trust — securing cloud at scale, where deep technical security meets the business.',
-  email: '', // e.g. 'paul@example.com' — leave '' to hide
-  location: '', // e.g. 'London, UK'
-  socials: {
-    github: '', // hidden — few public contributions yet; the real building is private (home lab, Airbnb ops)
-    linkedin: 'https://www.linkedin.com/in/paul-antony-36310a105/',
-    twitter: '', // e.g. 'https://x.com/paulantony'
+  name: 'Our2cents',
+  tagline: 'Thoughts & perspectives by Paul Antony & Raizel Suresh on AI, security, medicine, people, and life.',
+  description: 'A joint publication by Paul Antony and Raizel Suresh exploring AI, security engineering, pediatric medicine, people, and lessons noted in life.',
+  url: 'https://our2cents.org',
+  authors: {
+    paul: {
+      name: 'Paul Antony',
+      role: 'Security Engineering Leader',
+      bio: 'Across 15+ years in security, Paul has secured enterprise cloud environments for Amazon, Adobe, Securonix, and Mattel. He specializes in AI-driven threat modeling, cloud architecture, and aligning technical security with business velocity.',
+      socials: {
+        linkedin: 'https://www.linkedin.com/in/paul-antony-36310a105/',
+        email: 'paulantony.ecom@gmail.com',
+      },
+    },
+    raizel: {
+      name: 'Raizel Suresh',
+      role: 'Pediatrician & Author',
+      bio: 'Pediatrician (M.B.B.S, M.D), author of The Nativity Stories and Ingleside, and creator of Konjam Tamil. Writing on pediatric medicine, literature, and reflections on life.',
+      socials: {
+        linkedin: '',
+        email: 'raizelmichelina@gmail.com',
+      },
+    },
   },
 } as const;
 
-// Prefix an internal path with the deploy base (import.meta.env.BASE_URL, e.g. '/welcome/').
-// Astro auto-prefixes bundled assets but NOT hand-written hrefs — use this for every internal link
-// so the site works whether base is '/' (user site) or '/welcome/' (project site).
+export type AuthorKey = keyof typeof SITE.authors;
+
 export function href(path = '/'): string {
   const base = import.meta.env.BASE_URL.replace(/\/$/, '');
   return path === '/' ? `${base}/` : `${base}/${path.replace(/^\//, '')}`;

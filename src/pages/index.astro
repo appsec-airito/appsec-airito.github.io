@@ -1,45 +1,170 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { SITE, href } from '../site.config';
+import { PROFILES } from '../data/profiles';
+import { getCollection } from 'astro:content';
 
-const focus = [
-  { h: 'Cloud security at scale', p: 'Securing enterprise cloud environments end to end — including critical-infrastructure moves from legacy data centers to AWS — with automated, continuous certification across large application portfolios.' },
-  { h: 'AI-driven threat modeling', p: 'Building the tooling and running the enablement programs that scale threat modeling and Secure Product Life Cycle practices — training 700+ principals, engineers, and managers to build secure software.' },
-  { h: 'Security automation', p: 'Engineering automation that removes manual toil — cutting privacy and incident-response review effort by double digits and standing up detection frameworks that scale.' },
-  { h: 'Offensive & AI security testing', p: 'Leading hands-on security assessments — penetration testing and adversarial prompt testing of AI and LLM systems — to find weaknesses before attackers do.' },
-  { h: 'Leadership & strategy', p: 'Building high-performing security teams and turning security from a cost center into a competitive advantage.' },
-  { h: 'Security that speaks business', p: 'Working where deep technical security meets the P&L — a founder and operator who translates risk into decisions the business can actually act on.' },
+const paul = PROFILES.paul;
+const raizel = PROFILES.raizel;
+
+const posts = (await getCollection('blog'))
+  .filter((p) => !p.data.draft)
+  .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf())
+  .slice(0, 3);
+
+const fmt = (d: Date) =>
+  d.toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric' });
+
+const focusAreas = [
+  { h: 'AI, Security & Systems', p: 'Architecting secure systems, enterprise cloud, and practical threat modeling for emerging AI and LLM platforms.' },
+  { h: 'Books, Life & Human Reflections', p: 'Essays, books, and candid reflections on human behavior, resilience, and lessons noted along the way.' },
 ];
+
+// Organization schema for SEO
+const orgSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Organization',
+  name: 'Our2cents',
+  url: 'https://our2cents.org',
+  description: 'Security leadership insights and clinical perspectives from Paul Antony & Raizel Suresh',
+  founder: [
+    {
+      '@type': 'Person',
+      name: 'Paul Antony',
+      url: 'https://our2cents.org/about#paul',
+      jobTitle: 'Security Leader',
+    },
+    {
+      '@type': 'Person',
+      name: 'Raizel Suresh',
+      url: 'https://our2cents.org/about#raizel',
+      jobTitle: 'Pediatrician & Author',
+    },
+  ],
+};
 ---
-<BaseLayout>
+<BaseLayout description="Security leadership insights from Paul Antony & Raizel Suresh. Threat modeling, secure architecture, AI security, and perspectives from technology and clinical practice." orgSchema={orgSchema}>
+  <!-- Clean Apple-Style Hero -->
   <section class="hero">
     <div class="wrap">
-      <span class="role">{SITE.role}</span>
-      <h1>{SITE.name}</h1>
-      <p class="tagline">{SITE.tagline}</p>
+      <span class="badge"><span class="badge-dot green"></span> A Joint Publication by Paul Antony &amp; Raizel Suresh</span>
+      <h1>Our<span class="gradient-title">2cents</span></h1>
+      <p class="tagline">
+        Two distinct voices exploring AI, security engineering, pediatric medicine, and life.
+      </p>
       <div class="cta-row">
-        <a class="btn btn-primary" href={href('/about')}>About me</a>
-        {SITE.email && <a class="btn btn-ghost" href={`mailto:${SITE.email}`}>Get in touch</a>}
+        <a class="btn btn-primary" href={href('/blog')}>Read Latest Articles →</a>
+        <a class="btn btn-ghost" href={href('/about')}>Explore Author Profiles →</a>
       </div>
     </div>
   </section>
 
   <hr class="divider" />
 
+  <!-- Latest Published Articles -->
+  {posts.length > 0 && (
+    <section>
+      <div class="wrap">
+        <span class="section-title">Latest Writing</span>
+        <ul class="post-list" style="margin-top: 16px;">
+          {posts.map((post) => {
+            const authorKey = (post.data.author ?? 'paul') as 'paul' | 'raizel';
+            const author = SITE.authors[authorKey] ?? SITE.authors.paul;
+            const isRaizel = authorKey === 'raizel';
+            const words = post.body ? post.body.trim().split(/\s+/).length : 400;
+            const readTime = Math.max(1, Math.ceil(words / 200));
+            return (
+              <li class="post-item card publication-card">
+                <div class="post-meta" style="margin-bottom: 10px;">
+                  <span class={`author-tag ${isRaizel ? 'raizel' : ''}`}>{author.name}</span>
+                  <span>·</span>
+                  <span>{fmt(post.data.pubDate)}</span>
+                  <span>·</span>
+                  <span>{readTime} min read</span>
+                </div>
+                <a class="title" href={href(`/blog/${post.id}/`)}>{post.data.title}</a>
+                <p style="margin-top: 10px; font-size: 1rem; color: var(--text-secondary); line-height: 1.6;">
+                  {post.data.description}
+                </p>
+                {post.data.tags.length > 0 && (
+                  <div class="tags" style="margin-top: 14px;">
+                    {post.data.tags.map((t) => <span class="tag">{t}</span>)}
+                  </div>
+                )}
+                <div style="margin-top: 18px;">
+                  <a class="author-link" href={href(`/blog/${post.id}/`)}>Read Full Article →</a>
+                </div>
+              </li>
+            );
+          })}
+        </ul>
+      </div>
+    </section>
+  )}
+
+  <hr class="divider" />
+
+  <!-- Author Spotlights -->
   <section>
     <div class="wrap">
-      <span class="section-title">What I focus on</span>
-      <p class="note" style="color:var(--text); font-size:1.05rem; margin-top:8px;">
-        A security leader who stays hands-on — building the tools, breaking the systems, and
-        automating the toil — while translating all of it into what the business is trying to do.
-      </p>
-      <div class="grid">
-        {focus.map((f) => (
-          <div class="card"><h3>{f.h}</h3><p>{f.p}</p></div>
-        ))}
+      <span class="section-title">Meet the Authors</span>
+      <div class="author-spotlights">
+        <!-- Raizel Suresh Card -->
+        <div class="author-card raizel-card">
+          <div class="author-header">
+            <div class="author-avatar raizel-avatar">{raizel.avatarInitials}</div>
+            <div class="author-meta">
+              <h3>{raizel.name}</h3>
+              <span style="color: var(--accent-2);">{raizel.role}</span>
+            </div>
+          </div>
+          <p>{raizel.tagline}</p>
+          <div class="author-stats-mini">
+            <span class="mini-stat"><strong>M.D / M.B.B.S</strong> Pediatrics</span>
+            <span class="mini-stat"><strong>Author</strong> Books &amp; Essays</span>
+            <span class="mini-stat"><strong>Creator</strong> Konjam Tamil</span>
+          </div>
+          <a class="author-link" href={href('/about#raizel')} style="color: var(--accent-2);">View Raizel's Profile &amp; Works →</a>
+        </div>
+
+        <!-- Paul Antony Card -->
+        <div class="author-card">
+          <div class="author-header">
+            <div class="author-avatar">{paul.avatarInitials}</div>
+            <div class="author-meta">
+              <h3>{paul.name}</h3>
+              <span>{paul.role}</span>
+            </div>
+          </div>
+          <p>{paul.tagline}</p>
+          <div class="author-stats-mini">
+            <span class="mini-stat"><strong>15+ yrs</strong> Security</span>
+            <span class="mini-stat"><strong>1,200+</strong> Threat Models</span>
+            <span class="mini-stat"><strong>700+</strong> Trained</span>
+          </div>
+          <a class="author-link" href={href('/about#paul')}>View Paul's Profile &amp; Experience →</a>
+        </div>
       </div>
     </div>
   </section>
 
+  <hr class="divider" />
 
+  <!-- What We Explore (Editorial Focus) -->
+  <section>
+    <div class="wrap">
+      <span class="section-title">What We Explore</span>
+      <p class="note" style="color: var(--text-secondary); font-size: 1.05rem; margin-top: 10px;">
+        Grounded in deep practitioner experience — dissecting what it takes to build resilient architectures, execute with clinical discipline, and turn ideas into enduring leverage.
+      </p>
+      <div class="grid">
+        {focusAreas.map((f) => (
+          <div class="card">
+            <h3>{f.h}</h3>
+            <p>{f.p}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
 </BaseLayout>

@@ -7,10 +7,14 @@ import { SITE, href } from '../site.config';
 interface Props {
   title?: string;
   description?: string;
+  image?: string;
+  articleSchema?: any;
+  orgSchema?: any;
 }
-const { title, description = SITE.tagline } = Astro.props;
-const pageTitle = title ? `${title} · ${SITE.name}` : `${SITE.name} · ${SITE.role}`;
-const canonical = new URL(Astro.url.pathname, Astro.site);
+const { title, description = SITE.description, image = '/og-default.jpg', articleSchema, orgSchema } = Astro.props;
+const pageTitle = title ? `${title} · ${SITE.name}` : `${SITE.name} · Ideas & Perspectives`;
+const canonical = new URL(Astro.url.pathname, Astro.site ?? 'https://our2cents.org');
+const ogUrl = canonical.toString();
 ---
 <!doctype html>
 <html lang="en">
@@ -23,13 +27,30 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
     <link rel="canonical" href={canonical} />
     <meta property="og:title" content={pageTitle} />
     <meta property="og:description" content={description} />
-    <meta property="og:type" content="website" />
+    <meta property="og:url" content={ogUrl} />
+    <meta property="og:image" content={new URL(image, Astro.site).toString()} />
+    <meta property="og:type" content={articleSchema ? 'article' : 'website'} />
     <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={pageTitle} />
+    <meta name="twitter:description" content={description} />
+    {articleSchema && <script type="application/ld+json" set:html={JSON.stringify(articleSchema)} />}
+    {orgSchema && <script type="application/ld+json" set:html={JSON.stringify(orgSchema)} />}
     <link rel="icon" href={href('/favicon.svg')} type="image/svg+xml" />
     <link rel="icon" href={href('/favicon.ico')} sizes="32x32" />
     <link rel="apple-touch-icon" href={href('/apple-touch-icon.png')} />
     <link rel="sitemap" href={href('/sitemap-index.xml')} />
     <link rel="alternate" type="application/rss+xml" title={SITE.name} href={href('/rss.xml')} />
+    <script is:inline>
+      (function() {
+        const stored = localStorage.getItem('theme');
+        // Default to light theme if no preference is explicitly set
+        if (stored === 'dark') {
+          document.documentElement.setAttribute('data-theme', 'dark');
+        } else {
+          document.documentElement.setAttribute('data-theme', 'light');
+        }
+      })();
+    </script>
   </head>
   <body>
     <Header />

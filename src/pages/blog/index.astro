@@ -1,6 +1,6 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import { href } from '../../site.config';
+import { SITE, href } from '../../site.config';
 import { getCollection } from 'astro:content';
 
 const posts = (await getCollection('blog'))
@@ -9,26 +9,102 @@ const posts = (await getCollection('blog'))
 
 const fmt = (d: Date) =>
   d.toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric' });
----
-<BaseLayout title="Writing" description="Ideas and perspectives on modern security.">
-  <section class="article">
-    <div class="wrap">
-      <span class="section-title">Writing</span>
-      <h1>Ideas &amp; perspectives</h1>
-      <p class="dim">Thoughts on security engineering, leadership, and where the field is heading.</p>
 
-      <ul class="post-list">
-        {posts.map((post) => (
-          <li class="post-item">
-            <a class="title" href={href(`/blog/${post.id}/`)}>{post.data.title}</a>
-            <div class="post-meta">{fmt(post.data.pubDate)}</div>
-            <p>{post.data.description}</p>
-            {post.data.tags.length > 0 && (
-              <div class="tags">{post.data.tags.map((t) => <span class="tag">{t}</span>)}</div>
-            )}
-          </li>
-        ))}
-      </ul>
+const upcomingSeries = [
+  {
+    author: 'Paul Antony',
+    title: 'AI Threat Modeling & Enterprise Architecture',
+    desc: 'Practitioner frameworks for securing generative AI platforms, cloud migrations, and continuous security compliance.',
+    badge: 'Security & Systems',
+    color: 'blue',
+  },
+  {
+    author: 'Dr. Raizel Suresh',
+    title: 'Clinical Observations in Pediatrics & Early Intervention',
+    desc: 'Essays from inpatient pediatric care, neonatal conferences, and community health advocacy.',
+    badge: 'Pediatric Medicine',
+    color: 'rose',
+  },
+  {
+    author: 'Dr. Raizel Suresh',
+    title: 'Books, Healing & The Human Stories in Medicine',
+    desc: 'Literary reflections exploring patient resilience, empathy, and observations noted across daily life.',
+    badge: 'Books & Reflections',
+    color: 'rose',
+  },
+  {
+    author: 'Paul Antony',
+    title: 'Security That Speaks Business',
+    desc: 'Aligning technical defense with executive velocity, engineering enablement, and P&L accountability.',
+    badge: 'Leadership & Strategy',
+    color: 'blue',
+  },
+];
+---
+<BaseLayout title="Writing" description="Articles and perspectives on security engineering, AI safety, threat modeling, and clinical medicine by Paul Antony and Raizel Suresh.">
+  <section class="article" style="padding: 56px 0 32px;">
+    <div class="wrap">
+      <span class="badge"><span class="badge-dot green"></span> Writing &amp; Perspectives</span>
+      <h1 style="margin-top: 12px;">Our<span class="gradient-title">2cents</span> Publication</h1>
+      <p class="dim" style="font-size: 1.15rem; margin-top: 8px; max-width: 680px;">
+        Original essays, clinical observations, and engineering perspectives from Paul Antony and Raizel Suresh.
+      </p>
+
+      <!-- Published Articles List -->
+      {posts.length > 0 && (
+        <div style="margin-top: 36px;">
+          <span class="section-title">Published Articles ({posts.length})</span>
+          <ul class="post-list">
+            {posts.map((post) => {
+              const authorKey = (post.data.author ?? 'paul') as 'paul' | 'raizel';
+              const author = SITE.authors[authorKey] ?? SITE.authors.paul;
+              const isRaizel = authorKey === 'raizel';
+              const words = post.body ? post.body.trim().split(/\s+/).length : 400;
+              const readTime = Math.max(1, Math.ceil(words / 200));
+              return (
+                <li class="post-item card publication-card">
+                  <div class="post-meta" style="margin-bottom: 10px;">
+                    <span class={`author-tag ${isRaizel ? 'raizel' : ''}`}>{author.name}</span>
+                    <span>·</span>
+                    <span>{fmt(post.data.pubDate)}</span>
+                    <span>·</span>
+                    <span>{readTime} min read</span>
+                  </div>
+                  <a class="title" href={href(`/blog/${post.id}/`)}>{post.data.title}</a>
+                  <p style="margin-top: 10px; font-size: 1rem; color: var(--text-secondary); line-height: 1.6;">
+                    {post.data.description}
+                  </p>
+                  {post.data.tags.length > 0 && (
+                    <div class="tags" style="margin-top: 14px;">
+                      {post.data.tags.map((t) => <span class="tag">{t}</span>)}
+                    </div>
+                  )}
+                  <div style="margin-top: 18px;">
+                    <a class="author-link" href={href(`/blog/${post.id}/`)}>Read Full Article →</a>
+                  </div>
+                </li>
+              );
+            })}
+          </ul>
+        </div>
+      )}
+
+      <!-- Upcoming Themes Grid -->
+      <div style="margin-top: 52px;">
+        <span class="section-title">Ongoing Series &amp; Topics</span>
+        <div class="grid" style="grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); margin-top: 16px;">
+          {upcomingSeries.map((s) => (
+            <div class="card" style="display: flex; flex-direction: column;">
+              <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
+                <span class={`pub-badge ${s.color}`}>{s.badge}</span>
+                <span style="font-size: 0.8rem; font-weight: 600; color: var(--text-dim);">{s.author}</span>
+              </div>
+              <h3 style="font-size: 1.15rem; margin: 0 0 8px;">{s.title}</h3>
+              <p style="font-size: 0.94rem; color: var(--text-secondary); flex-grow: 1;">{s.desc}</p>
+            </div>
+          ))}
+        </div>
+      </div>
     </div>
   </section>
 </BaseLayout>

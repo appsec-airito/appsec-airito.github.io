@@ -2,8 +2,9 @@
 title: 'Why I started writing about security'
 description: 'A short note on what this space is for, and the kind of thinking I want to share.'
 pubDate: 2026-07-10
+author: 'paul'
 tags: ['security', 'leadership', 'meta']
-draft: false
+draft: true
 ---
 
 Security is a field that rewards clear thinking under uncertainty. The people who move it

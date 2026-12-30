@@ -1,10 +1,10 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import { href } from '../../site.config';
+import { SITE, href } from '../../site.config';
 import { getCollection, render } from 'astro:content';
 
 export async function getStaticPaths() {
-  const posts = await getCollection('blog');
+  const posts = (await getCollection('blog')).filter((post) => !post.data.draft);
   return posts.map((post) => ({
     params: { slug: post.id },
     props: { post },
@@ -15,23 +15,80 @@ const { post } = Astro.props;
 const { Content } = await render(post);
 const fmt = (d: Date) =>
   d.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' });
+
+const authorKey = (post.data.author ?? 'paul') as 'paul' | 'raizel';
+const author = SITE.authors[authorKey] ?? SITE.authors.paul;
+const isRaizel = authorKey === 'raizel';
+
+// Estimate reading time from words
+const words = post.body ? post.body.trim().split(/\s+/).length : 400;
+const readTime = Math.max(1, Math.ceil(words / 200));
+
+// Article schema for SEO
+const articleSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'BlogPosting',
+  headline: post.data.title,
+  description: post.data.description,
+  datePublished: post.data.pubDate.toISOString(),
+  ...(post.data.updatedDate && { dateModified: post.data.updatedDate.toISOString() }),
+  author: {
+    '@type': 'Person',
+    name: author.name,
+    url: new URL(Astro.url.pathname, Astro.site).toString().split('/blog')[0] + '/about',
+  },
+  url: new URL(Astro.url.pathname, Astro.site).toString(),
+};
 ---
-<BaseLayout title={post.data.title} description={post.data.description}>
+<BaseLayout title={post.data.title} description={post.data.description} articleSchema={articleSchema}>
   <article class="article">
     <div class="wrap">
-      <a class="back-link" href={href('/blog')}>← All writing</a>
+      <a class="back-link" href={href('/blog')}>← Back to all articles</a>
       <header>
         <h1>{post.data.title}</h1>
-        <div class="post-meta">
-          {fmt(post.data.pubDate)}
+        <div class="post-meta" style="margin-top: 14px; font-size: 0.92rem;">
+          <span class={`author-tag ${isRaizel ? 'raizel' : ''}`}>
+            {author.name}
+          </span>
+          <span>·</span>
+          <span>{fmt(post.data.pubDate)}</span>
+          <span>·</span>
+          <span>{readTime} min read</span>
           {post.data.updatedDate && <> · updated {fmt(post.data.updatedDate)}</>}
         </div>
         {post.data.tags.length > 0 && (
-          <div class="tags">{post.data.tags.map((t) => <span class="tag">{t}</span>)}</div>
+          <div class="tags" style="margin-top: 16px;">
+            {post.data.tags.map((t) => <span class="tag">{t}</span>)}
+          </div>
         )}
       </header>
+
       <div class="prose">
         <Content />
+      </div>
+
+      <hr class="divider" style="margin: 50px 0 36px;" />
+
+      <!-- Author Box & Action -->
+      <div class={`author-bio-box ${isRaizel ? 'raizel' : 'paul'}`}>
+        <div class="author-bio-header">
+          <div class={`author-avatar ${isRaizel ? 'raizel-avatar' : ''}`}>
+            {isRaizel ? 'RS' : 'PA'}
+          </div>
+          <div>
+            <h4 style="margin: 0; font-size: 1.15rem; color: var(--text);">{author.name}</h4>
+            <span style={`font-size: 0.88rem; color: ${isRaizel ? 'var(--accent-2)' : 'var(--accent)'}; font-weight: 500;`}>
+              {author.role}
+            </span>
+          </div>
+        </div>
+        <p style="margin: 14px 0 0; font-size: 0.96rem; color: var(--text-secondary); line-height: 1.6;">
+          {author.bio}
+        </p>
+        <div style="margin-top: 20px; display: flex; gap: 12px; flex-wrap: wrap;">
+          <a class="btn btn-ghost" href={href(`/about#${authorKey}`)}>View Author Profile →</a>
+          <a class="btn btn-primary" href={href('/blog')}>More from Our2cents →</a>
+        </div>
       </div>
     </div>
   </article>

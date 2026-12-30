@@ -1,144 +1,329 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { SITE, href } from '../site.config';
+import { PROFILES } from '../data/profiles';
 
-const stats = [
-  { num: '15+', label: 'years in security' },
-  { num: '1,200+', label: 'apps threat-modeled' },
-  { num: '700+', label: 'practitioners enabled' },
-];
-
-const experience = [
-  {
-    date: '2023 — Present', role: 'Security Engineer Lead', at: 'Amazon',
-    detail: 'Leading secure cloud migration and automated, continuous security certification across the application portfolio. Built automation that cut Privacy review effort 50% and Incident Response review effort 30%. In separate work, threat-modeled 95+ applications through the legacy data-center-to-AWS migration.',
-  },
-  {
-    date: '2019 — 2023', role: 'Senior Security Researcher', at: 'Adobe',
-    detail: 'Scaled threat modeling, Secure Product Life Cycle, and pre-audit automation across 100+ products, and ran an enablement program that trained 700+ principals, software engineers, and managers to threat-model and build secure applications — supporting a system that handled 1,000+ threat models.',
-  },
-  {
-    date: '2017 — 2019', role: 'Senior Security Engineer', at: 'Securonix',
-    detail: 'Built a PySpark detection-engineering framework that drove multi-million-dollar revenue — years before AI and LLMs reached security. Also delivered 120+ presales assessments and engineered 200+ custom detection rules.',
-  },
-  {
-    date: '2016 — 2017', role: 'Global IT Security Engineer', at: 'Mattel',
-    detail: 'Ran vulnerability management across 1,600+ AWS instances against OWASP, SANS, and NIST 800-53.',
-  },
-  {
-    date: '2011 — 2015', role: 'System & Network Admin Manager', at: 'Sophie & Associates',
-    detail: 'Led a 20-person IT team securing 40+ servers and network systems.',
-  },
-];
-
-const focus = [
-  { h: 'Cloud security at scale', p: 'Securing enterprise cloud migrations and automating continuous certification across large application portfolios.' },
-  { h: 'AI-driven threat modeling', p: 'Scaling threat modeling and Secure Product Life Cycle practices, and training 700+ practitioners to threat-model and build secure software.' },
-  { h: 'Leadership & strategy', p: 'Building high-performing teams and turning security from a cost center into a competitive advantage.' },
-];
-
-const tech = ['AWS', 'Azure', 'Python', 'Bash', 'Docker', 'Kubernetes', 'NIST', 'OWASP', 'ISO 27001', 'PCI', 'HIPAA'];
-
-const beyond = [
-  { h: 'Home lab & self-hosted AI', p: 'Runs a private, self-hosted LLM on a home network — staying hands-on with the technology I secure by day and building the things I want to understand from the inside out.' },
-  { h: 'Founder & operator', p: 'Built a short-term-rental portfolio from the ground up and runs it through a team of managers — leadership on the business side, not just the security side.' },
-  { h: 'Giving back', p: 'Volunteers with and contributes to nonprofit organizations.' },
-];
+const paul = PROFILES.paul;
+const raizel = PROFILES.raizel;
 ---
-<BaseLayout title="About">
+<BaseLayout title="About · Profiles" description="Paul Antony: Security leader with 15+ years at Amazon, Adobe, Securonix. Raizel Suresh: Pediatrician, author of The Nativity Stories and Ingleside, and creator of Konjam Tamil.">
   <section class="profile-hero">
-    <div class="wrap">
-      <span class="role">{SITE.role}</span>
-      <h1>{SITE.name}</h1>
-      <p class="lead">
-        Across more than 15 years in security — over a decade of it full-time — I've secured
-        cloud environments at enterprise scale for Amazon, Adobe, Securonix, and Mattel. I work
-        where engineering rigor meets security
-        strategy, building the automation, threat models, and secure-by-design practices that
-        let large organizations ship quickly without compromising safety.
+    <div class="wrap" style="text-align: center; max-width: 680px; margin: 0 auto;">
+      <span class="badge">About Our2cents</span>
+      <h1 style="margin-top: 10px;">The Minds Behind</h1>
+      <p class="dim" style="font-size: 1.15rem; margin-top: 8px;">
+        Engineering strategy, pediatric care, and human perspectives from Paul Antony and Raizel Suresh.
       </p>
-      <div class="stats">
-        {stats.map((s) => (
-          <div class="stat"><span class="num">{s.num}</span><span class="label">{s.label}</span></div>
-        ))}
+
+      <!-- Apple Segmented Control -->
+      <div class="tab-container">
+        <div class="segmented-control" role="tablist" aria-label="Author profiles">
+          <button
+            id="tab-raizel"
+            class="tab-btn"
+            role="tab"
+            aria-selected="true"
+            aria-controls="panel-raizel"
+            tabindex="0"
+          >
+            Raizel Suresh
+          </button>
+          <button
+            id="tab-paul"
+            class="tab-btn"
+            role="tab"
+            aria-selected="false"
+            aria-controls="panel-paul"
+            tabindex="-1"
+          >
+            Paul Antony
+          </button>
+        </div>
       </div>
     </div>
   </section>
 
-  <section>
-    <div class="wrap">
-      <span class="section-title">What I focus on</span>
-      <p class="note" style="color:var(--text); font-size:1.05rem;">
-        I care about the decisions that separate genuinely resilient organizations from merely
-        compliant ones — cloud security at scale, AI-driven threat modeling, and security
-        automation, plus the teams and repeatable processes that turn security from a cost
-        center into a competitive advantage.
-      </p>
-      <div class="grid">
-        {focus.map((f) => (
-          <div class="card"><h3>{f.h}</h3><p>{f.p}</p></div>
-        ))}
+  <!-- Panel: Raizel Suresh -->
+  <div id="panel-raizel" class="tab-panel active" role="tabpanel" aria-labelledby="tab-raizel">
+    <section style="padding-top: 0;">
+      <div class="wrap">
+        <div class="author-header" style="margin-bottom: 24px;">
+          <div class="author-avatar raizel-avatar" style="width: 58px; height: 58px; font-size: 1.25rem;">
+            {raizel.avatarInitials}
+          </div>
+          <div class="author-meta">
+            <h2 style="margin: 0; font-size: 1.8rem;">{raizel.name}</h2>
+            <span style="font-size: 0.95rem; color: var(--accent-2); font-weight: 500;">{raizel.role}</span>
+          </div>
+        </div>
+
+        <p class="lead">{raizel.bio}</p>
+
+        {raizel.stats && (
+          <div class="stats">
+            {raizel.stats.map((s) => (
+              <div class="stat"><span class="num">{s.num}</span><span class="label">{s.label}</span></div>
+            ))}
+          </div>
+        )}
       </div>
-    </div>
-  </section>
+    </section>
 
-  <section>
-    <div class="wrap">
-      <span class="section-title">Experience</span>
-      <ol class="timeline">
-        {experience.map((e) => (
-          <li class="tl-item">
-            <div class="tl-date">{e.date}</div>
-            <div class="tl-role">{e.role} <span class="at">· {e.at}</span></div>
-            <p>{e.detail}</p>
-          </li>
-        ))}
-      </ol>
-    </div>
-  </section>
+    <hr class="divider" />
 
-  <section>
-    <div class="wrap">
-      <span class="section-title">Toolkit</span>
-      <div class="chips">
-        {tech.map((t) => <span class="chip tech">{t}</span>)}
+    <section>
+      <div class="wrap">
+        <span class="section-title">Published Books &amp; Creative Works</span>
+        <div class="grid">
+          {raizel.beyond && raizel.beyond.map((b) => (
+            <div class="card">
+              <h3>
+                {b.href ? (
+                  <a href={b.href} target="_blank" rel="noopener noreferrer" style="color: inherit; text-decoration: none;">
+                    {b.h}
+                  </a>
+                ) : b.h}
+              </h3>
+              <p>{b.p}</p>
+              {b.links && b.links.length > 0 ? (
+                <div style="margin-top: 14px; display: flex; flex-wrap: wrap; gap: 10px;">
+                  {b.links.map((l) => (
+                    <a
+                      class="btn btn-primary"
+                      href={l.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      style="font-size: 0.85rem; padding: 8px 14px;"
+                    >
+                      {l.label}
+                    </a>
+                  ))}
+                </div>
+              ) : b.href && (
+                <div style="margin-top: 14px;">
+                  <a
+                    class="btn btn-primary"
+                    href={b.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    style="font-size: 0.88rem; padding: 9px 16px;"
+                  >
+                    {b.cta || 'Learn More →'}
+                  </a>
+                </div>
+              )}
+            </div>
+          ))}
+        </div>
       </div>
-      <p class="note">
-        I work across cloud and data centers, Python and Bash automation, containers and
-        Kubernetes, and the frameworks that govern enterprise risk — NIST, OWASP, ISO 27001, PCI,
-        and HIPAA. But the tools are the easy part. The hard part is translating security into
-        what the business is actually trying to do, and that intersection of deep technical work
-        and business fluency is where I do my best work.
-      </p>
-    </div>
-  </section>
+    </section>
 
-  <section>
-    <div class="wrap">
-      <span class="section-title">Beyond the day job</span>
-      <p class="note">
-        The dual background isn't just a résumé line — it's how I actually spend my time. I build,
-        I operate, and I stay close to the technology.
-      </p>
-      <div class="grid">
-        {beyond.map((b) => (
-          <div class="card"><h3>{b.h}</h3><p>{b.p}</p></div>
-        ))}
+    <section>
+      <div class="wrap">
+        <span class="section-title">Core Areas of Focus</span>
+        <div class="grid">
+          {raizel.focus.map((f) => (
+            <div class="card"><h3>{f.h}</h3><p>{f.p}</p></div>
+          ))}
+        </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <section>
-    <div class="wrap">
-      <span class="section-title">Credentials</span>
-      <div class="chips">
-        <span class="chip cert">CISSP</span>
-        <span class="chip cert">CEH</span>
-        <span class="chip">MS · Cyber Security Engineering, USC</span>
-        <span class="chip">BEng · VIT University</span>
-        <span class="chip">Ignite · Stanford Graduate School of Business</span>
+    {raizel.education && (
+      <section>
+        <div class="wrap">
+          <span class="section-title">Education</span>
+          <div class="grid">
+            {raizel.education.map((edu) => (
+              <div class="card">
+                <h3>{edu.degree}</h3>
+                <p style="font-weight: 600; color: var(--text); margin-top: 4px;">{edu.school} · {edu.year}</p>
+                <p style="margin-top: 6px; font-size: 0.88rem; color: var(--text-dim);">{edu.detail}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+    )}
+
+    {raizel.advocacy && (
+      <section>
+        <div class="wrap">
+          <span class="section-title">Advocacy &amp; Community Engagement</span>
+          <div class="grid">
+            {raizel.advocacy.map((a) => (
+              <div class="card">
+                <h3>{a.title}</h3>
+                <p>{a.detail}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+    )}
+
+  </div>
+
+  <!-- Panel: Paul Antony -->
+  <div id="panel-paul" class="tab-panel" role="tabpanel" aria-labelledby="tab-paul">
+    <section style="padding-top: 0;">
+      <div class="wrap">
+        <div class="author-header" style="margin-bottom: 24px;">
+          <div class="author-avatar" style="width: 58px; height: 58px; font-size: 1.25rem;">
+            {paul.avatarInitials}
+          </div>
+          <div class="author-meta">
+            <h2 style="margin: 0; font-size: 1.8rem;">{paul.name}</h2>
+            <span style="font-size: 0.95rem; color: var(--accent); font-weight: 500;">{paul.role}</span>
+          </div>
+        </div>
+
+        <p class="lead">{paul.bio}</p>
+
+        {paul.stats && (
+          <div class="stats">
+            {paul.stats.map((s) => (
+              <div class="stat"><span class="num">{s.num}</span><span class="label">{s.label}</span></div>
+            ))}
+          </div>
+        )}
       </div>
-    </div>
-  </section>
+    </section>
 
+    <hr class="divider" />
+
+    <section>
+      <div class="wrap">
+        <span class="section-title">Focus &amp; Expertise</span>
+        <div class="grid">
+          {paul.focus.map((f) => (
+            <div class="card"><h3>{f.h}</h3><p>{f.p}</p></div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    {paul.experience && (
+      <section>
+        <div class="wrap">
+          <span class="section-title">Experience</span>
+          <ol class="timeline">
+            {paul.experience.map((e) => (
+              <li class="tl-item">
+                <div class="tl-date">{e.date}</div>
+                <div class="tl-role">{e.role} <span class="at">· {e.at}</span></div>
+                <p>{e.detail}</p>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </section>
+    )}
+
+    {paul.tech && (
+      <section>
+        <div class="wrap">
+          <span class="section-title">Toolkit</span>
+          <div class="chips">
+            {paul.tech.map((t) => <span class="chip">{t}</span>)}
+          </div>
+          <p class="note" style="margin-top: 16px; color: var(--text-secondary); font-size: 0.94rem;">
+            Working across cloud and data centers, Python and Bash automation, containers and
+            Kubernetes, and enterprise security frameworks (NIST, OWASP, ISO 27001, PCI, HIPAA).
+            The real differentiator is aligning deep technical execution with executive strategy.
+          </p>
+        </div>
+      </section>
+    )}
+
+    {paul.beyond && (
+      <section>
+        <div class="wrap">
+          <span class="section-title">Beyond the Day Job</span>
+          <div class="grid">
+            {paul.beyond.map((b) => (
+              <div class="card"><h3>{b.h}</h3><p>{b.p}</p></div>
+            ))}
+          </div>
+        </div>
+      </section>
+    )}
+
+    {paul.credentials && (
+      <section>
+        <div class="wrap">
+          <span class="section-title">Credentials</span>
+          <div class="chips">
+            {paul.credentials.map((c) => (
+              <span class={`chip ${c.includes('CISSP') || c.includes('CEH') ? 'cert' : ''}`}>{c}</span>
+            ))}
+          </div>
+        </div>
+      </section>
+    )}
+  </div>
+
+  <script is:inline>
+    (function() {
+      const tabs = document.querySelectorAll('.segmented-control button[role="tab"]');
+      const panels = {
+        'tab-raizel': document.getElementById('panel-raizel'),
+        'tab-paul': document.getElementById('panel-paul'),
+      };
+
+      function switchTab(targetId) {
+        tabs.forEach((tab) => {
+          const isSelected = tab.id === targetId;
+          tab.setAttribute('aria-selected', isSelected ? 'true' : 'false');
+          tab.setAttribute('tabindex', isSelected ? '0' : '-1');
+          if (panels[tab.id]) {
+            if (isSelected) {
+              panels[tab.id].classList.add('active');
+            } else {
+              panels[tab.id].classList.remove('active');
+            }
+          }
+        });
+        if (targetId === 'tab-raizel') {
+          history.replaceState(null, '', '#raizel');
+        } else {
+          history.replaceState(null, '', '#paul');
+        }
+      }
+
+      tabs.forEach((tab) => {
+        tab.addEventListener('click', () => switchTab(tab.id));
+      });
+
+      // Handle keyboard navigation (ArrowLeft / ArrowRight)
+      const tablist = document.querySelector('.segmented-control');
+      if (tablist) {
+        tablist.addEventListener('keydown', (e) => {
+          const tabArray = Array.from(tabs);
+          const index = tabArray.indexOf(document.activeElement);
+          if (index < 0) return;
+
+          let nextIndex = null;
+          if (e.key === 'ArrowRight') {
+            nextIndex = (index + 1) % tabArray.length;
+          } else if (e.key === 'ArrowLeft') {
+            nextIndex = (index - 1 + tabArray.length) % tabArray.length;
+          }
+
+          if (nextIndex !== null) {
+            e.preventDefault();
+            tabArray[nextIndex].focus();
+            switchTab(tabArray[nextIndex].id);
+          }
+        });
+      }
+
+      // Check URL hash on initial load
+      if (window.location.hash === '#paul') {
+        switchTab('tab-paul');
+      } else if (window.location.hash === '#raizel') {
+        switchTab('tab-raizel');
+      }
+    })();
+  </script>
 </BaseLayout>
